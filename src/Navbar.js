@@ -29,9 +29,31 @@ const Navbar = () => {
         </Link>
         <Link
           to="/builder"
-          style={{ color: "white", textDecoration: "none", fontWeight: "bold" }}
+          style={{
+            color: "white",
+            marginRight: "20px",
+            textDecoration: "none",
+            fontWeight: "bold",
+          }}
         >
           PC Builder
+        </Link>
+        <Link
+          to="/about"
+          style={{
+            color: "white",
+            marginRight: "20px",
+            textDecoration: "none",
+            fontWeight: "bold",
+          }}
+        >
+          About
+        </Link>
+        <Link
+          to="/contact"
+          style={{ color: "white", textDecoration: "none", fontWeight: "bold" }}
+        >
+          Contact
         </Link>
       </div>
     </nav>

@@ -4,8 +4,10 @@ import PartCard from "./PartCard";
 const Builder = () => {
   const [selectedPart, setSelectedPart] = useState("None");
   const [activeFilter, setActiveFilter] = useState("All");
-  const [totalBudget, setTotalBudget] = useState(1000);
   const [totalSpent, setTotalSpent] = useState(0);
+
+  const [totalBudget, setTotalBudget] = useState(1000);
+  const [budgetError, setBudgetError] = useState("");
 
   const pcPartsList = [
     {
@@ -59,6 +61,27 @@ const Builder = () => {
     },
   ];
 
+  const handleBudgetChange = (e) => {
+    const rawValue = e.target.value;
+
+    if (rawValue === "") {
+      setTotalBudget("");
+      setBudgetError("Budget cannot be empty.");
+      return;
+    }
+
+    const numericValue = Number(rawValue);
+
+    if (numericValue < 0) {
+      setBudgetError("Negative budgets are not allowed!");
+    } else if (numericValue > 50000) {
+      setBudgetError("Budget limit exceeded ($50,000 max).");
+    } else {
+      setBudgetError("");
+      setTotalBudget(numericValue);
+    }
+  };
+
   const handlePartSelection = (partName) => {
     setSelectedPart(partName);
     const foundPart = pcPartsList.find((part) => part.name === partName);
@@ -67,7 +90,8 @@ const Builder = () => {
     }
   };
 
-  const remainingBalance = totalBudget - totalSpent;
+  const currentBudgetLimit = totalBudget === "" ? 0 : totalBudget;
+  const remainingBalance = currentBudgetLimit - totalSpent;
 
   const filteredParts = pcPartsList.filter((part) => {
     if (activeFilter === "All") return true;
@@ -90,15 +114,35 @@ const Builder = () => {
         }}
       >
         <h3>💰 Live Budget Tracker</h3>
-        <div style={{ marginBottom: "15px" }}>
+
+        <div style={{ marginBottom: "10px" }}>
           <label style={{ fontWeight: "bold" }}>Your Max Budget: $</label>
           <input
             type="number"
             value={totalBudget}
-            onChange={(e) => setTotalBudget(Number(e.target.value))}
-            style={{ padding: "6px", width: "90px" }}
+            onChange={handleBudgetChange}
+            style={{
+              padding: "6px",
+              width: "90px",
+              border: budgetError ? "2px solid #e74c3c" : "1px solid #ccc",
+              borderRadius: "4px",
+            }}
           />
         </div>
+
+        {budgetError && (
+          <p
+            style={{
+              color: "#e74c3c",
+              fontSize: "0.85em",
+              margin: "0 0 10px 0",
+              fontWeight: "bold",
+            }}
+          >
+            ⚠️ {budgetError}
+          </p>
+        )}
+
         <p>
           Last Added:{" "}
           <strong style={{ color: "#3498db" }}>{selectedPart}</strong>
@@ -126,7 +170,6 @@ const Builder = () => {
         </button>
       </div>
 
-      {}
       <div style={{ margin: "25px 0" }}>
         <button
           onClick={() => setActiveFilter("All")}
@@ -154,7 +197,6 @@ const Builder = () => {
         </button>
       </div>
 
-      {}
       <div
         style={{
           display: "flex",
